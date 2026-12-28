@@ -9,6 +9,7 @@ import android.graphics.drawable.LayerDrawable;
 import android.os.Build;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
+import androidx.activity.OnBackPressedCallback;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentStatePagerAdapter;
@@ -65,6 +66,16 @@ public class IntroActivity extends AppCompatActivity {
 
             viewPager = (ViewPager) findViewById(R.id.pager);
             viewPager.setAdapter(pagerAdapter);
+
+            // only intercept back, if there is a previous page
+            final OnBackPressedCallback backCallback = new OnBackPressedCallback(false) {
+                @Override
+                public void handleOnBackPressed() {
+                    viewPager.setCurrentItem(viewPager.getCurrentItem() - 1);
+                }
+            };
+            getOnBackPressedDispatcher().addCallback(this, backCallback);
+
             viewPager.addOnPageChangeListener(new ViewPager.OnPageChangeListener() {
                 @Override
                 public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) {
@@ -77,6 +88,7 @@ public class IntroActivity extends AppCompatActivity {
                 @Override
                 public void onPageSelected(int position) {
                     updateOverlay(position);
+                    backCallback.setEnabled(position > 0);
                 }
             });
 
@@ -105,15 +117,6 @@ public class IntroActivity extends AppCompatActivity {
                     that.finish();
                 }
             });
-        }
-    }
-
-    @Override
-    public void onBackPressed() {
-        if (viewPager.getCurrentItem() == 0) {
-            super.onBackPressed();
-        } else {
-            viewPager.setCurrentItem(viewPager.getCurrentItem() - 1);
         }
     }
 
