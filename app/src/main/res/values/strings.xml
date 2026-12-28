@@ -1,7 +1,7 @@
 <resources>
     <string name="app_name" translatable="false">Abfall LRO</string>
     <string name="author" translatable="false">Felix Beuster</string>
-    <string name="version" translatable="false">1.8.4</string>
+    <string name="version" translatable="false">1.8.5</string>
 
     <string name="dialog_button_positive">OK</string>
     <string name="dialog_button_negative">Abbrechen</string>
@@ -521,7 +521,7 @@
     <string-array name="pref_locations">
         <item>Admannshagen</item>
         <item>Ahrenshagen</item>
-        <item>Albertdorf</item>
+        <item>Albertsdorf</item>
         <item>Allershagen</item>
         <item>Alt Bukow</item>
         <item>Alt Diekhof</item>
@@ -542,12 +542,10 @@
         <item>Amalienhof</item>
         <item>Anna Luisenhof</item>
         <item>Appelhagen</item>
-        <item>Augustenberg</item>
         <item>Augustenruh</item>
         <item>Bäbelitz</item>
         <item>Bad Doberan</item>
         <item>Badendiek</item>
-        <item>Badenmühle</item>
         <item>Bahrenhorst</item>
         <item>Bandelstorf</item>
         <item>Bandow</item>
@@ -635,7 +633,6 @@
         <item>Dolglas</item>
         <item>Dölitz</item>
         <item>Dorf Jörnstorf</item>
-        <item>Dorf Tatschow</item>
         <item>Dreetz</item>
         <item>Drölitz</item>
         <item>Drüsewitz</item>
@@ -652,13 +649,11 @@
         <item>Fahrenholz</item>
         <item>Fienstorf</item>
         <item>Finkenthal</item>
-        <item>Forsthof</item>
         <item>Fresendorf</item>
         <item>Friedrichshagen</item>
         <item>Friedrichshof (Behren-Lübchin)</item>
         <item>Friedrichshof (Dolgen)</item>
         <item>Friedrichshof (Klein Belitz)</item>
-        <item>Friedrichshof (Wasdow)</item>
         <item>Fulgenkoppel</item>
         <item>Fürstenhof</item>
         <item>Gaarzer Hof</item>
@@ -731,7 +726,6 @@
         <item>Großen Luckow</item>
         <item>Grube</item>
         <item>Grünenhagen</item>
-        <item>Grünenhof</item>
         <item>Gubkow</item>
         <item>Gülzow</item>
         <item>Güstrow</item>
@@ -751,7 +745,6 @@
         <item>Hinter Bollhagen</item>
         <item>Hinzenhagen</item>
         <item>Hof Jörnstorf</item>
-        <item>Hof Rühn</item>
         <item>Hof Tatschow</item>
         <item>Hohen Demzin</item>
         <item>Hohen Gubkow</item>
@@ -760,14 +753,11 @@
         <item>Hohen Niendorf</item>
         <item>Hohen Schwarfs</item>
         <item>Hohen Sprenz</item>
-        <item>Hohen Tutow</item>
         <item>Hohenfelde (Bad Doberan)</item>
         <item>Hohenfelde (Thulendorf)</item>
-        <item>Hooge Liedt</item>
-        <item>Hoppenhof</item>
         <item>Hoppenrade</item>
         <item>Horst (Bützow)</item>
-        <item>Horst (Kröpelin</item>
+        <item>Horst (Kröpelin)</item>
         <item>Horst (Sanitz)</item>
         <item>Horst (Satow)</item>
         <item>Huckstorf</item>
@@ -775,6 +765,7 @@
         <item>Hütten</item>
         <item>Hüttenkoppel</item>
         <item>Ikendorf</item>
+        <item>Ikendorf-Ausbau</item>
         <item>Ivendorf</item>
         <item>Jabelitz</item>
         <item>Jägerhof</item>
@@ -833,7 +824,6 @@
         <item>Klein Sprenz</item>
         <item>Klein Stove</item>
         <item>Klein Strömkendorf</item>
-        <item>Klein Tessin</item>
         <item>Klein Upahl</item>
         <item>Klein Viegeln</item>
         <item>Klein Wehnendorf</item>
@@ -902,7 +892,6 @@
         <item>Mamerow</item>
         <item>Mandelshagen</item>
         <item>Marienhof (Bellin)</item>
-        <item>Marienhof (Sukow)</item>
         <item>Matersen</item>
         <item>Matgendorf</item>
         <item>Mechelsdorf</item>
@@ -923,11 +912,7 @@
         <item>Neu Bernitt</item>
         <item>Neu Boddin</item>
         <item>Neu Broderstorf</item>
-        <item>Neu Dobbin</item>
         <item>Neu Fienstorf</item>
-        <item>Neu Gramstorf</item>
-        <item>Neu Griebnitz</item>
-        <item>Neu Harmstorf</item>
         <item>Neu Heinde</item>
         <item>Neu Hohenfelde</item>
         <item>Neu Karin</item>
@@ -949,7 +934,6 @@
         <item>Neu Strenz</item>
         <item>Neu Sührkow</item>
         <item>Neu Tenze</item>
-        <item>Neu Teschow (Alt Bu.)</item>
         <item>Neu Tessenow</item>
         <item>Neu Thulendorf</item>
         <item>Neu Vorwerk</item>
@@ -972,7 +956,6 @@
         <item>Niendorf (Teterow)</item>
         <item>Niendorf (Wiendorf)</item>
         <item>Niendorf (Papendorf)</item>
-        <item>Niendorf (Ostseebad)</item>
         <item>Nienhagen (Groß Wokern)</item>
         <item>Nienhagen (Lalendorf)</item>
         <item>Nienhagen (Lohmen)</item>
@@ -983,7 +966,7 @@
         <item>Oberhagen</item>
         <item>Oberhof</item>
         <item>Oettelin</item>
-        <item>öftenhäven</item>
+        <item>Öftenhäven</item>
         <item>Oldenstorf</item>
         <item>Pampow</item>
         <item>Pankelow</item>
@@ -1004,8 +987,8 @@
         <item>Pinnow</item>
         <item>Plaaz</item>
         <item>Poggelow</item>
-        <item>Pohnstorf  (Alt Sührkow)</item>
-        <item>Pohnstorf  (Sukow-Levitzow)</item>
+        <item>Pohnstorf (Alt Sührkow)</item>
+        <item>Pohnstorf (Sukow-Levitzow)</item>
         <item>Polchow</item>
         <item>Pölchow</item>
         <item>Pölitz</item>
@@ -1017,7 +1000,6 @@
         <item>Prüzen</item>
         <item>Purkshof</item>
         <item>Püschow</item>
-        <item>Pustohl (Rühn)</item>
         <item>Pustohl (Satow)</item>
         <item>Qualitz</item>
         <item>Questin</item>
@@ -1106,7 +1088,7 @@
         <item>Steffenshagen</item>
         <item>Steinbeck (Admannshagen)</item>
         <item>Steinbeck (Bellin)</item>
-        <item>Steinbrinck</item>
+        <item>Steinbrink</item>
         <item>Steinfeld</item>
         <item>Steinhagen (Bützow)</item>
         <item>Steinhagen (Kirch Mulsow)</item>
@@ -1177,8 +1159,6 @@
         <item>Wendorf (Dummerstorf)</item>
         <item>Wendorf (Plaaz)</item>
         <item>Wendorf (Sanitz)</item>
-        <item>Wendorf (Groß Potrems)</item>
-        <item>Wendorf (Zehna)</item>
         <item>Werle</item>
         <item>Wesselstorf</item>
         <item>Westenbrügge</item>
@@ -1189,7 +1169,6 @@
         <item>Willershagen</item>
         <item>Wilsen (Kuchelmiß)</item>
         <item>Wilsen (Stäbelow)</item>
-        <item>Wilsen Ausbau (Lambrechtshagen)</item>
         <item>Wischuer</item>
         <item>Wittenbeck</item>
         <item>Wohrenstorf</item>
@@ -1322,8 +1301,8 @@
     <string-array name="pref_location_streets">
         <item>Ahornpromenade</item>
         <item>Albanstraße</item>
-        <item>Alt-Devwinkel</item>
         <item>Alt-Güstrower-Straße</item>
+        <item>Alte Gärtnerei</item>
         <item>Am Augraben</item>
         <item>Am Berge</item>
         <item>Am Brink</item>
@@ -1359,10 +1338,12 @@
         <item>Bleicherstraße</item>
         <item>Bockhorst</item>
         <item>Bölkower Straße</item>
+        <item>Borwinseck</item>
         <item>Bredentiner Straße</item>
         <item>Bredentiner Weg</item>
         <item>Brunnenplatz</item>
         <item>Brunnenstraße</item>
+        <item>Buchenring</item>
         <item>Buchenweg</item>
         <item>Bülower Straße</item>
         <item>Bützower Straße</item>
@@ -1374,7 +1355,7 @@
         <item>Distelweg</item>
         <item>Domplatz</item>
         <item>Domstraße</item>
-        <item>Dr.-Robert-Külz-Straße</item>
+        <item>Dr.-Külz-Straße</item>
         <item>Drei Linden</item>
         <item>Ebereschenweg</item>
         <item>Eichenweg</item>
@@ -1389,10 +1370,11 @@
         <item>Fischerweg</item>
         <item>Flethstaken</item>
         <item>Flotowstraße</item>
-        <item>Fr.-Engels-Straße</item>
+        <item>Friedrich-Engels-Straße</item>
         <item>Franz-Parr-Platz</item>
-        <item>Fr.-Pogge-Weg</item>
-        <item>F.- Trendelenburg-Allee</item>
+        <item>Friedrich-Pogge-Weg</item>
+        <item>Friedrich-Schult-Weg</item>
+        <item>Friedrich-Trendelenburg-Allee</item>
         <item>Fritz-Reuter-Straße</item>
         <item>Fuchssteig</item>
         <item>Gartenstraße</item>
@@ -1446,12 +1428,14 @@
         <item>Katzenstraße</item>
         <item>Kerstingstraße</item>
         <item>Kessiner Straße</item>
+        <item>Kessiner Winkel</item>
         <item>Kiebitzweg</item>
         <item>Klaus-Grothe-Straße</item>
         <item>Kleine Wallstraße</item>
         <item>Kleiner Kraul</item>
         <item>Klötterpott</item>
         <item>Klosterhof</item>
+        <item>Klubhaus am Inselsee</item>
         <item>Koppelweg</item>
         <item>Korngasse</item>
         <item>Kösterstraße</item>
@@ -1484,6 +1468,7 @@
         <item>Neukruger Straße</item>
         <item>Neuwieder Weg</item>
         <item>Niklotstraße</item>
+        <item>Paradiesweg</item>
         <item>Parumer Straße</item>
         <item>Parumer Weg</item>
         <item>Pfahlweg</item>
@@ -1518,7 +1503,6 @@
         <item>Schnoienstraße</item>
         <item>Schondorfstraße</item>
         <item>Schöninsel</item>
-        <item>Schöninseler Weg</item>
         <item>Schulstraße</item>
         <item>Schwaaner Chaussee</item>
         <item>Schwaaner Straße</item>
@@ -1536,6 +1520,7 @@
         <item>Steinstraße</item>
         <item>Straße der DSF</item>
         <item>Strenzer Weg</item>
+        <item>Suckower Platz</item>
         <item>Thünenweg</item>
         <item>Tiefetal</item>
         <item>Tivolistraße</item>
@@ -1546,18 +1531,19 @@
         <item>Ulrichstraße</item>
         <item>Verbindungschaussee</item>
         <item>Voßstraße</item>
-        <item>W.-Griesbach_Platz</item>
-        <item>W.-Seelenbinder-Straße</item>
         <item>Wachsbleichenstraße</item>
         <item>Waldweg</item>
         <item>Walkmühlenstraße</item>
         <item>Wallensteinstraße</item>
+        <item>Walter-Griesbach-Platz</item>
+        <item>Wasserturm</item>
         <item>Weidenweg</item>
         <item>Weinbergstraße</item>
         <item>Wendenstraße</item>
         <item>Werderstraße</item>
         <item>Werkweg</item>
         <item>Werlestraße</item>
+        <item>Werner-Seelenbinder-Straße</item>
         <item>Wiesenstraße</item>
         <item>Willi-Schröder-Straße</item>
         <item>Wilsenstraße</item>
@@ -1571,8 +1557,8 @@
         <item>Zum Hohen Rad</item>
         <item>Zum Inselseekanal</item>
         <item>Zum Niklotstadion</item>
-        <item>Zum Schanenhals</item>
-        <item>Zum Steinsitz</item>
+        <item>Zum Petershof</item>
+        <item>Zum Schwanenhals</item>
         <item>Zum Ziegenhals</item>
         <item>Zur Kanalbrücke</item>
         <item>Zur Molchkuhle</item>

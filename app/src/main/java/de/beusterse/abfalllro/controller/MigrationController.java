@@ -65,6 +65,10 @@ public class MigrationController {
                     migrateTo26();
                 }
 
+                if (migratedVersion == 30) {
+                    migrateTo31();
+                }
+
                 migratedVersion++;
             }
         }
@@ -189,6 +193,47 @@ public class MigrationController {
         for (String invalid_city : invalid_cities) {
             if (location.equals(invalid_city)) {
                 mEditor.putString(key_green, def_value);
+                break;
+            }
+        }
+    }
+
+    private void migrateTo31() {
+        // towns and streets renamed with the 2027 data, {old name, new name}
+        String[][] renamed_towns = {
+                {"Albertdorf", "Albertsdorf"},
+                {"Horst (Kröpelin", "Horst (Kröpelin)"},
+                {"öftenhäven", "Öftenhäven"},
+                {"Pohnstorf  (Alt Sührkow)", "Pohnstorf (Alt Sührkow)"},
+                {"Pohnstorf  (Sukow-Levitzow)", "Pohnstorf (Sukow-Levitzow)"},
+                {"Steinbrinck", "Steinbrink"}
+        };
+        String[][] renamed_streets = {
+                {"Dr.-Robert-Külz-Straße", "Dr.-Külz-Straße"},
+                {"F.- Trendelenburg-Allee", "Friedrich-Trendelenburg-Allee"},
+                {"Fr.-Engels-Straße", "Friedrich-Engels-Straße"},
+                {"Fr.-Pogge-Weg", "Friedrich-Pogge-Weg"},
+                {"W.-Griesbach_Platz", "Walter-Griesbach-Platz"},
+                {"W.-Seelenbinder-Straße", "Werner-Seelenbinder-Straße"},
+                {"Zum Schanenhals", "Zum Schwanenhals"}
+        };
+
+        migrateRenamedValue(mContext.getString(R.string.pref_key_pickup_town), renamed_towns);
+        migrateRenamedValue(mContext.getString(R.string.pref_key_pickup_street), renamed_streets);
+    }
+
+    /**
+     * Replaces a stored preference value, if it has been renamed.
+     *
+     * @param key preference key
+     * @param renamed_values pairs of old and new value
+     */
+    private void migrateRenamedValue(String key, String[][] renamed_values) {
+        String value = mSharedPreferences.getString(key, "");
+
+        for (String[] renamed_value : renamed_values) {
+            if (value.equals(renamed_value[0])) {
+                mEditor.putString(key, renamed_value[1]);
                 break;
             }
         }
