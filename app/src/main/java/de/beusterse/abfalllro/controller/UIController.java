@@ -7,15 +7,20 @@ import android.graphics.Canvas;
 import android.graphics.Point;
 import android.graphics.drawable.Drawable;
 import androidx.core.content.ContextCompat;
+import android.text.format.DateFormat;
 import android.view.Display;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
+import java.util.Locale;
 
 import de.beusterse.abfalllro.R;
 import de.beusterse.abfalllro.activities.SettingsActivity;
+import de.beusterse.abfalllro.capsules.Can;
 
 /**
  * Updates the UI with given data
@@ -23,6 +28,13 @@ import de.beusterse.abfalllro.activities.SettingsActivity;
  * Created by Felix Beuster
  */
 public class UIController {
+
+    private static final int PICKUP_DATE_VISIBLE_MS = 10000;
+    private static final int PICKUP_DATE_FADE_MS    = 500;
+
+    // regional order and separators are added by the system
+    private static final String PICKUP_DATE_SHORT   = "EEEddMM";
+    private static final String PICKUP_DATE_LONG    = "EEEEdMMMM";
 
     private Activity activity;
     private SharedPreferences pref;
@@ -33,20 +45,38 @@ public class UIController {
     private TextView prevCanBlue;
     private TextView prevCanGreen;
     private TextView prevCanYellow;
+    private TextView pickupDateText;
 
     private ArrayList<int[]> cCans;
     private int cError;
     private int[] cPreview;
+    private Date[] cPreviewDates;
+
+    private final Runnable fadeOutPickupDate = new Runnable() {
+        @Override
+        public void run() {
+            pickupDateText.animate()
+                    .alpha(0f)
+                    .setDuration(PICKUP_DATE_FADE_MS)
+                    .withEndAction(new Runnable() {
+                        @Override
+                        public void run() {
+                            pickupDateText.setVisibility(View.INVISIBLE);
+                        }
+                    });
+        }
+    };
 
     public UIController(Activity activity, SharedPreferences pref) {
         this.activity   = activity;
         this.pref       = pref;
     }
 
-    public void prepare(ArrayList<int[]> cans, int error, int[] preview) {
-        cCans       = cans;
-        cError      = error;
-        cPreview    = preview;
+    public void prepare(ArrayList<int[]> cans, int error, int[] preview, Date[] previewDates) {
+        cCans           = cans;
+        cError          = error;
+        cPreview        = preview;
+        cPreviewDates   = previewDates;
 
         canText     = activity.findViewById(R.id.checkInfoTextView);
         canImage    = activity.findViewById(R.id.trashCanImageView);
@@ -55,6 +85,7 @@ public class UIController {
         prevCanBlue     = activity.findViewById(R.id.prevCanBlueText);
         prevCanGreen    = activity.findViewById(R.id.prevCanGreenText);
         prevCanYellow   = activity.findViewById(R.id.prevCanYellowText);
+        pickupDateText  = activity.findViewById(R.id.pickupDateTextView);
     }
 
     public void update() {
@@ -62,6 +93,53 @@ public class UIController {
         updateLocationInfo();
         updateTrashMainDisplay();
         updatePreviewCans();
+        updatePreviewCanActions();
+    }
+
+    /**
+     * Hides the pickup date right away and stops a pending fade out.
+     */
+    public void hidePickupDate() {
+        cancelPickupDateFadeOut();
+        pickupDateText.setVisibility(View.INVISIBLE);
+    }
+
+    private void cancelPickupDateFadeOut() {
+        pickupDateText.removeCallbacks(fadeOutPickupDate);
+        pickupDateText.animate().cancel();
+    }
+
+    private void showPickupDate(Date date) {
+        cancelPickupDateFadeOut();
+
+        pickupDateText.setText(getPickupDateSentence(date, PICKUP_DATE_SHORT));
+        pickupDateText.setContentDescription(getPickupDateSentence(date, PICKUP_DATE_LONG));
+        pickupDateText.setAlpha(1f);
+        pickupDateText.setVisibility(View.VISIBLE);
+
+        pickupDateText.postDelayed(fadeOutPickupDate, PICKUP_DATE_VISIBLE_MS);
+    }
+
+    private String getPickupDateSentence(Date date, String skeleton) {
+        var locale   = getTextLocale();
+        var pattern  = DateFormat.getBestDateTimePattern(locale, skeleton);
+
+        return activity.getString(R.string.check_pickup_date, new SimpleDateFormat(pattern, locale).format(date));
+    }
+
+    /**
+     * The app falls back to German texts for all languages but English,
+     * dates need to do the same.
+     */
+    private Locale getTextLocale() {
+        var locale   = Locale.getDefault();
+        var language = locale.getLanguage();
+
+        if (language.equals("de") || language.equals("en")) {
+            return locale;
+        }
+
+        return Locale.GERMANY;
     }
 
     private void updateLocationInfo() {
@@ -96,6 +174,36 @@ public class UIController {
         if (cPreview[3] == -1) {
             activity.findViewById(R.id.prevCanYellowLayout).setVisibility(View.GONE);
         }
+    }
+
+    private void updatePreviewCanActions() {
+        setPreviewCanAction(R.id.prevCanBlackLayout, Can.BLACK);
+        setPreviewCanAction(R.id.prevCanBlueLayout, Can.BLUE);
+        setPreviewCanAction(R.id.prevCanGreenLayout, Can.GREEN);
+        setPreviewCanAction(R.id.prevCanYellowLayout, Can.YELLOW);
+    }
+
+    private void setPreviewCanAction(int layoutId, int can) {
+        final var date = cPreviewDates[can];
+
+        if (date == null) {
+            return;
+        }
+
+        var canView  = activity.findViewById(layoutId);
+        var name     = activity.getResources().getStringArray(R.array.can_names_upper)[can];
+        var days     = cPreview[can] == 0
+                ? activity.getString(R.string.check_preview_today)
+                : activity.getResources().getQuantityString(
+                        R.plurals.check_preview_days, cPreview[can], cPreview[can]);
+
+        canView.setContentDescription(name + ", " + days);
+        canView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                showPickupDate(date);
+            }
+        });
     }
 
     private void updateTrashMainDisplay() {

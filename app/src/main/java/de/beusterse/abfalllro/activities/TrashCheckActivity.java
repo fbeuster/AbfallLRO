@@ -48,7 +48,8 @@ public class TrashCheckActivity extends AppCompatActivity implements SharedPrefe
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
 
-        uiController.prepare(trashController.getCans(), trashController.getError(), trashController.getPreview());
+        uiController.prepare(trashController.getCans(), trashController.getError(),
+                trashController.getPreview(), trashController.getPreviewDates());
         uiController.update();
 
         serviceManager.run();
@@ -105,8 +106,16 @@ public class TrashCheckActivity extends AppCompatActivity implements SharedPrefe
     }
 
     @Override
+    protected void onDestroy() {
+        uiController.hidePickupDate();
+        super.onDestroy();
+    }
+
+    @Override
     public void syncComplete() {
         if (mSyncController.getStatus() == 200) {
+            uiController.hidePickupDate();
+            
             SharedPreferences pref = PreferenceManager.getDefaultSharedPreferences(this);
 
             // TODO simple reload() methods would be nice
@@ -114,7 +123,8 @@ public class TrashCheckActivity extends AppCompatActivity implements SharedPrefe
             trashController = new TrashController(this, dataController);
             uiController = new UIController(this, pref);
 
-            uiController.prepare(trashController.getCans(), trashController.getError(), trashController.getPreview());
+            uiController.prepare(trashController.getCans(), trashController.getError(),
+                    trashController.getPreview(), trashController.getPreviewDates());
             uiController.update();
         }
     }

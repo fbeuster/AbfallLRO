@@ -14,7 +14,10 @@
     <string name="intro_title_setup">Setup</string>
     <string name="intro_guide_main_desc">The big can shows you which can is being picked up today.</string>
     <string name="intro_guide_main_title">Main view</string>
-    <string name="intro_guide_preview_desc">The small cans show you, in how many days the according can is being being picked up.</string>
+    <string name="intro_guide_preview_desc">
+        The small cans show you, in how many days the according can is being being picked up.\n\n
+        A tap on the cans will also show the pickup date.
+    </string>
     <string name="intro_guide_preview_title">Preview</string>
     <string name="intro_guide_settings_desc">All set. You can change settings at any time in this menu.</string>
     <string name="intro_guide_settings_title">Finished</string>
@@ -36,6 +39,12 @@
         <item quantity="other">The %s are picked up today.</item>
     </plurals>
     <string name="check_can_yellow">yellow</string>
+    <string name="check_pickup_date">Pickup on %1$s</string>
+    <string name="check_preview_today">today</string>
+    <plurals name="check_preview_days">
+        <item quantity="one">in %1$d day</item>
+        <item quantity="other">in %1$d days</item>
+    </plurals>
 
     <string name="check_invalid_city">No city selected.</string>
     <string name="check_invalid_code">Invalid pickup data read.</string>

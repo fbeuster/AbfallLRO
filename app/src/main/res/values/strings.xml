@@ -18,7 +18,10 @@
     <string name="intro_title_setup">Einrichtung</string>
     <string name="intro_guide_main_desc">Der große Eimer zeigt dir, welche Tonne heute an der Reihe ist.</string>
     <string name="intro_guide_main_title">Hauptansicht</string>
-    <string name="intro_guide_preview_desc">Die kleinen Eimer unten zeigen dir, in wie vielen Tagen die jeweilige Tonne abgeholt wird.</string>
+    <string name="intro_guide_preview_desc">
+        Die kleinen Eimer unten zeigen dir, in wie vielen Tagen die jeweilige Tonne abgeholt wird.\n\n
+        Mit Antippen der Tonnen wird ausßerdem das Datum der ABholung sichtbar.
+    </string>
     <string name="intro_guide_preview_title">Vorschau</string>
     <string name="intro_guide_settings_desc">Alles fertig eingerichtet. Einstellungen kannst du jederzeit in diesem Menü ändern.</string>
     <string name="intro_guide_settings_title">Fertig</string>
@@ -40,6 +43,12 @@
         <item quantity="other">Heute werden die %s Tonne abgeholt.</item>
     </plurals>
     <string name="check_can_yellow">gelbe</string>
+    <string name="check_pickup_date">Abholung am %1$s</string>
+    <string name="check_preview_today">heute</string>
+    <plurals name="check_preview_days">
+        <item quantity="one">in %1$d Tag</item>
+        <item quantity="other">in %1$d Tagen</item>
+    </plurals>
 
     <string name="check_invalid_city">Keine Stadt ausgewählt.</string>
     <string name="check_invalid_code">Ungültige Abholdaten gelesen.</string>

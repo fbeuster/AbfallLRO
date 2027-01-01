@@ -5,6 +5,7 @@ import android.content.Context;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.Date;
 import java.util.HashMap;
 
 import de.beusterse.abfalllro.R;
@@ -26,6 +27,7 @@ public class TrashController {
     private ArrayList<int[]> cCans;
     private int cError;
     private int[] cPreview;
+    private Date[] cPreviewDates;
 
     private String[] locationCans;
     private HashMap<String, PickupDay> schedule;
@@ -50,6 +52,7 @@ public class TrashController {
 
         calcCurrentCans();
         cPreview = calcPreview();
+        cPreviewDates = calcPreviewDates();
     }
 
     public ArrayList<int[]> getCans() { return cCans; }
@@ -57,6 +60,11 @@ public class TrashController {
     public int getError() { return cError; }
 
     public int[] getPreview() { return cPreview; }
+
+    /**
+     * Pickup dates matching getPreview(), null for cans without a pickup.
+     */
+    public Date[] getPreviewDates() { return cPreviewDates; }
 
     public int getTheme() {
         if (cError != -1 || cCans.size() > 1) {
@@ -215,5 +223,19 @@ public class TrashController {
             }
         }
         return preview;
+    }
+
+    private Date[] calcPreviewDates() {
+        var dates = new Date[cPreview.length];
+
+        for (int i = 0; i < cPreview.length; i++) {
+            if (cPreview[i] != -1) {
+                var pickup = (Calendar) now.clone();
+                pickup.add(Calendar.DATE, cPreview[i]);
+                dates[i] = pickup.getTime();
+            }
+        }
+
+        return dates;
     }
 }
